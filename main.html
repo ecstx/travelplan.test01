@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Main</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="layout">
+      <aside class="layout__planner">
+        <div class="timetable">
+          <div class="timetable__toolbar">
+            <h1 class="timetable__title">Travel Time Table</h1>
+            <button type="button" class="timetable__add" id="addDayButton">+ Day</button>
+          </div>
+          <div class="timetable__tabs" id="dayTabs"></div>
+          <div class="timetable__header">
+            <span>시간</span>
+            <span>일정</span>
+          </div>
+          <div class="timetable__days" id="dayPanels"></div>
+        </div>
+      </aside>
+      <aside class="layout__input">
+        <label class="place-input">
+          일정 입력
+          <input type="text" class="place-input__field" placeholder="일정 입력" />
+        </label>
+      </aside>
+      <section class="layout__map">
+        <div class="map">
+          <h2 class="map__title">지도</h2>
+          <div class="map__placeholder">지도 영역</div>
+        </div>
+      </section>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>

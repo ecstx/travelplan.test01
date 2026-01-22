@@ -1,0 +1,213 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #ffffff;
+}
+
+.layout {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 0.75fr 0.6fr 1.65fr;
+  grid-template-areas: "planner input map";
+}
+
+.layout__planner {
+  background: #fafafa;
+  border-right: 1px solid #e3e3e3;
+  padding: 12px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  grid-area: planner;
+}
+
+.layout__input {
+  background: #ffffff;
+  border-right: 1px solid #e3e3e3;
+  padding: 24px 20px;
+  display: flex;
+  align-items: flex-start;
+  grid-area: input;
+}
+
+.layout__map {
+  background: #ffffff;
+  padding: 16px;
+  grid-area: map;
+}
+
+.timetable {
+  width: 100%;
+  max-width: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-family: "Noto Sans KR", sans-serif;
+}
+
+.timetable__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.timetable__add {
+  border: 1px solid #d7d7d7;
+  background: #ffffff;
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.timetable__tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.timetable__tab {
+  border: 1px solid #d7d7d7;
+  background: #ffffff;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.timetable__tab.is-active {
+  background: #1f2933;
+  color: #ffffff;
+  border-color: #1f2933;
+}
+
+.timetable__title {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.timetable__header {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.place-input {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: #444;
+  width: 100%;
+  max-width: 220px;
+}
+
+.place-input__field {
+  border: 1px solid #d7d7d7;
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 0.9rem;
+}
+
+.timetable__grid {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: 0;
+  max-height: calc(100vh - 160px);
+  overflow: auto;
+  padding-right: 6px;
+  user-select: none;
+}
+
+.timetable__day {
+  display: none;
+}
+
+.timetable__day.is-active {
+  display: block;
+}
+
+.time-slot__label {
+  font-size: 0.75rem;
+  color: #555;
+  padding-top: 6px;
+  user-select: none;
+}
+
+.time-slot__cell {
+  height: 26px;
+  border-radius: 4px;
+  background: #fff;
+  border: 1px solid #e4e4e4;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+  display: flex;
+  align-items: center;
+  padding-left: 8px;
+  font-size: 0.75rem;
+  color: #1f2933;
+  user-select: none;
+}
+
+.time-slot__cell.is-selected {
+  background: #9fd0ff;
+  border-color: #6aa9e8;
+}
+
+.time-slot__cell.is-locked {
+  color: #0f172a;
+  font-weight: 600;
+  cursor: default;
+}
+
+.map {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.map__title {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.map__placeholder {
+  flex: 1;
+  border: 1px dashed #d7d7d7;
+  border-radius: 12px;
+  background: #f7f7f7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #777;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 800px) {
+  .layout {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "planner"
+      "input"
+      "map";
+  }
+
+  .layout__planner {
+    border-right: none;
+    border-bottom: 1px solid #e3e3e3;
+  }
+
+  .layout__input {
+    border-right: none;
+    border-bottom: 1px solid #e3e3e3;
+  }
+}
